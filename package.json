@@ -1,0 +1,13 @@
+{
+  "name": "mutamayiz-tariqnajah-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "منصة المتميّز وطريق النجاح للامتحانات والملخصات والبحوث المدعومة بـ Gemini API والنشر على Netlify",
+  "scripts": {
+    "dev": "netlify dev"
+  },
+  "dependencies": {
+    "@google/genai": "^3.5.0"
+  }
+}

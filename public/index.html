@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة المتميّز وطريق النجاح — مدعومة بـ Gemini API</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>🎓 منصة المتميّز وطريق النجاح (Gemini AI)</h1>
+      <p>الامتحانات • الملخصات • البحوث والعروض • التحديث والنشر على Netlify</p>
+    </div>
+    <span id="apiStatusBadge" class="status-badge">⏳ جاري فحص الاتصال...</span>
+  </header>
+
+  <nav class="tabs" aria-label="أقسام المنصة">
+    <button class="tab-btn active" data-tab="tab-exams">📄 تطبيق الامتحانات</button>
+    <button class="tab-btn" data-tab="tab-summaries">📝 تطبيق الملخصات</button>
+    <button class="tab-btn" data-tab="tab-research">📚 تطبيق البحوث والعروض</button>
+    <button class="tab-btn" data-tab="tab-updater">🚀 التحديث وإعدادات Gemini</button>
+  </nav>
+
+  <main class="container">
+    <!-- 1. تطبيق الامتحانات -->
+    <section id="tab-exams" class="panel active">
+      <h2>📄 توليد الفروض والاختبارات من ملف Word أو النص</h2>
+      <div class="grid-2">
+        <div>
+          <label for="examSubject">المادة</label>
+          <input id="examSubject" type="text" value="علوم الطبيعة والحياة" />
+        </div>
+        <div>
+          <label for="examLevel">المستوى الدراسي</label>
+          <input id="examLevel" type="text" value="السنة الرابعة متوسط" />
+        </div>
+        <div>
+          <label for="examType">نوع التقييم</label>
+          <select id="examType">
+            <option value="فرض محروس">فرض محروس</option>
+            <option value="اختبار فصلي شامل">اختبار فصلي شامل</option>
+            <option value="تطبيق تقويمي">تطبيق تقويمي</option>
+          </select>
+        </div>
+        <div>
+          <label for="examLang">اللغة</label>
+          <select id="examLang">
+            <option value="ar">العربية</option>
+            <option value="fr">Français</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="examDocxFile" style="margin:0;">استيراد نص الدرس من ملف Word (.docx):</label>
+        <input id="examDocxFile" type="file" accept=".docx" />
+      </div>
+
+      <label for="examSourceText">نص الدرس أو المحاور المرجعية</label>
+      <textarea id="examSourceText" placeholder="ارفع ملف .docx أو الصق نص الدرس هنا ليقوم Gemini ببناء أسئلة وتصحيح نموذجي..."></textarea>
+
+      <div class="row">
+        <label style="display:flex;align-items:center;gap:6px;margin:0;">
+          <input id="examShowAnswers" type="checkbox" checked /> تضمين الإجابة النموذجية
+        </label>
+        <button id="btnGenerateExam" class="btn btn-blue">✨ توليد الامتحان بـ Gemini</button>
+        <button id="btnExportExamWord" class="btn btn-green">📥 تصدير Word (.doc)</button>
+      </div>
+
+      <div id="examPreview" class="preview-box">ستظهر معاينة موضوع الامتحان هنا بعد التوليد.</div>
+    </section>
+
+    <!-- 2. تطبيق الملخصات -->
+    <section id="tab-summaries" class="panel">
+      <h2>📝 مولّد الملخصات الذكية والرسوم التوضيحية</h2>
+      <div class="grid-2">
+        <div>
+          <label for="sumTitle">عنوان الدرس</label>
+          <input id="sumTitle" type="text" value="التغذية عند الإنسان" />
+        </div>
+        <div>
+          <label for="sumModule">المادة / المقياس</label>
+          <input id="sumModule" type="text" value="العلوم الطبيعية" />
+        </div>
+        <div>
+          <label for="sumLevel">المستوى</label>
+          <input id="sumLevel" type="text" value="السنة الرابعة متوسط" />
+        </div>
+        <div>
+          <label for="sumLang">اللغة</label>
+          <select id="sumLang">
+            <option value="ar">العربية</option>
+            <option value="fr">Français</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="sumSourceText">ملاحظات أو عناصر إضافية (اختياري)</label>
+      <textarea id="sumSourceText" placeholder="أدخل نقاطاً محددة تريد التركيز عليها في الملخص..."></textarea>
+
+      <div class="row">
+        <label style="display:flex;align-items:center;gap:6px;margin:0;">
+          <input id="sumWithImage" type="checkbox" checked /> توليد رسم توضيحي تعليمي (Nano Banana 2.1)
+        </label>
+        <button id="btnGenerateSummary" class="btn btn-blue">✨ توليد الملخص بـ Gemini</button>
+        <button id="btnExportSummaryWord" class="btn btn-green">📥 تصدير Word (.doc)</button>
+        <button id="btnExportSummaryPdf" class="btn btn-amber">🖨️ طباعة / PDF</button>
+      </div>
+
+      <div id="summaryPreview" class="preview-box">ستظهر صفحات الملخص هنا بعد التوليد.</div>
+    </section>
+
+    <!-- 3. تطبيق البحوث -->
+    <section id="tab-research" class="panel">
+      <h2>📚 مولّد البحوث الأكاديمية وعروض PowerPoint</h2>
+      <div class="grid-2">
+        <div>
+          <label for="resTopic">موضوع البحث</label>
+          <input id="resTopic" type="text" value="الطاقات المتجددة والتنمية المستدامة" />
+        </div>
+        <div>
+          <label for="resLevel">المستوى / التخصص</label>
+          <input id="resLevel" type="text" value="الطور الثانوي / الجامعي" />
+        </div>
+        <div>
+          <label for="resLang">اللغة</label>
+          <select id="resLang">
+            <option value="ar">العربية</option>
+            <option value="fr">Français</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+        <div>
+          <label for="resChapters">عدد المباحث</label>
+          <input id="resChapters" type="number" min="2" max="5" value="3" />
+        </div>
+      </div>
+
+      <div class="row">
+        <label style="display:flex;align-items:center;gap:6px;margin:0;">
+          <input id="resWithImage" type="checkbox" checked /> توليد صورة توضيحية مدمجة في Word و PowerPoint
+        </label>
+        <button id="btnGenerateResearch" class="btn btn-blue">✨ توليد البحث والعرض بـ Gemini</button>
+        <button id="btnExportResearchWord" class="btn btn-green">📥 تصدير Word (.doc)</button>
+        <button id="btnExportResearchPpt" class="btn btn-navy">📊 تصدير PowerPoint (.pptx)</button>
+      </div>
+
+      <div id="researchPreview" class="preview-box">ستظهر صفحات البحث هنا بعد التوليد.</div>
+    </section>
+
+    <!-- 4. تطبيق التحديث وإعدادات Gemini -->
+    <section id="tab-updater" class="panel">
+      <h2>🚀 التحديث والنشر على Netlify وإعدادات Gemini API</h2>
+      <p id="updaterStatusText">جاري التحقق من حالة الخادم...</p>
+
+      <div class="row">
+        <a class="btn btn-blue" href="https://app.netlify.com/projects/melodic-malabi-72a5d7/deploys" target="_blank" rel="noopener">🚀 فتح صفحة التحديث في Netlify (Deploys)</a>
+        <a class="btn btn-sec" href="https://melodic-malabi-72a5d7.netlify.app" target="_blank" rel="noopener">🌐 معاينة الموقع المنشور</a>
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
+      <h3>🔑 مفتاح التجربة المحلية (اختياري عند الفتح المباشر من الجهاز)</h3>
+      <p style="color:var(--muted);font-size:0.9rem;">
+        عند النشر على Netlify، أضف <code>GEMINI_API_KEY</code> في إعدادات البيئة بالموقع لتعمل دالة الخادم بأمان دون كشف المفتاح في المتصفح. أما عند فتح الصفحة محلياً مباشرة، يمكنك وضع مفتاح مؤقت هنا:
+      </p>
+      <div class="row">
+        <input id="localGeminiKeyInput" type="password" placeholder="أدخل GEMINI_API_KEY للمعاينة المحلية فقط" style="max-width:420px;" />
+        <button id="btnSaveLocalKey" class="btn btn-navy">💾 حفظ محلياً</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/visual-export.js"></script>
+  <script src="js/gemini-client.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
