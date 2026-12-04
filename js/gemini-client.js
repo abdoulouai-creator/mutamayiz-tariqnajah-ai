@@ -179,6 +179,17 @@ async function _callDirectRest(action, payload, apiKey) {
         "illustrationPrompt",
       ],
     },
+    codegen: {
+      type: "object",
+      properties: {
+        title: { type: "string" },
+        language: { type: "string" },
+        explanation: { type: "string" },
+        code: { type: "string" },
+        usageNotes: { type: "string" },
+      },
+      required: ["title", "language", "explanation", "code", "usageNotes"],
+    },
   };
 
   const prompts = {
@@ -193,6 +204,10 @@ async function _callDirectRest(action, payload, apiKey) {
     research: {
       sys: "أنت باحث أكاديمي تكتب بحوثاً منهجية موثقة مع شرائح عرض، واكتب illustrationPrompt بالإنجليزية لرسم توضيحي مناسب.",
       user: `أعدّ بحثاً حول "${payload.topic}" للمستوى "${payload.level}" باللغة "${payload.lang || "ar"}" في ${payload.chaptersCount || 3} مباحث.`,
+    },
+    codegen: {
+      sys: "أنت مهندس برمجيات خبير في تطبيقات الويب التعليمية (HTML/CSS/JS وNetlify Functions وGemini API). اكتب كوداً نظيفاً وآمناً وجاهزاً للاستخدام.",
+      user: `أنشئ كوداً برمجياً بالتقنية "${payload.targetStack || "HTML / JavaScript"}" للطلب التالي:\n${payload.task}`,
     },
   };
 

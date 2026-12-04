@@ -151,9 +151,9 @@
       <div id="researchPreview" class="preview-box">ستظهر صفحات البحث هنا بعد التوليد.</div>
     </section>
 
-    <!-- 4. تطبيق التحديث وإعدادات Gemini -->
+    <!-- 4. تطبيق التحديث وتوليد الأكواد -->
     <section id="tab-updater" class="panel">
-      <h2>🚀 التحديث والنشر على Netlify وإعدادات Gemini API</h2>
+      <h2>🚀 التحديث وتوليد الأكواد وإعدادات Gemini API</h2>
       <p id="updaterStatusText">جاري التحقق من حالة الخادم...</p>
 
       <div class="row">
@@ -163,14 +163,55 @@
       </div>
 
       <p style="color:var(--muted);font-size:0.9rem;">
-        رابط ملف الإصدار الدائم لتطبيق التحديث:
-        <a href="https://raw.githubusercontent.com/abdoulouai-creator/mutamayiz-tariqnajah-ai/main/public/version.json" target="_blank" rel="noopener"><code>public/version.json (Raw)</code></a>
+        روابط الصفحات المستقلة:
+        <a href="exams.html">الامتحانات</a> •
+        <a href="summaries.html">المراجعة والتلخيص</a> •
+        <a href="research.html">البحوث والعروض</a> •
+        <a href="updater.html">التحديث وتوليد الأكواد</a> •
+        <a href="https://raw.githubusercontent.com/abdoulouai-creator/mutamayiz-tariqnajah-ai/main/public/version.json" target="_blank" rel="noopener"><code>version.json</code></a>
       </p>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
+      <h3>💻 توليد الأكواد البرمجية بـ Gemini API</h3>
+      <div class="grid-2">
+        <div>
+          <label for="codegenStack">التقنية / اللغة</label>
+          <select id="codegenStack">
+            <option value="HTML / CSS / JavaScript">HTML / CSS / JavaScript</option>
+            <option value="Netlify Function (Node.js)">Netlify Function (Node.js)</option>
+            <option value="JSON / version.json">JSON / version.json</option>
+          </select>
+        </div>
+      </div>
+      <label for="codegenTask">صف الميزة أو الكود المطلوب</label>
+      <textarea id="codegenTask" placeholder="مثال: أنشئ دالة JavaScript تتحقق من ملف version.json وتعرض إشعار تحديث للمستخدم..."></textarea>
+      <div class="row">
+        <button id="btnGenerateCode" class="btn btn-blue">✨ توليد الكود بـ Gemini</button>
+        <button id="btnCopyCode" class="btn btn-sec">📋 نسخ الكود</button>
+      </div>
+      <div id="codegenPreview" class="preview-box">سيظهر الكود المولّد هنا.</div>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
+      <h3>🔐 توليد أكواد تفعيل / مراجع عشوائية آمنة</h3>
+      <div class="grid-2">
+        <div>
+          <label for="promoPrefix">البادئة</label>
+          <input id="promoPrefix" type="text" value="MTZ" />
+        </div>
+        <div>
+          <label for="promoCount">عدد الأكواد</label>
+          <input id="promoCount" type="number" min="1" max="50" value="5" />
+        </div>
+      </div>
+      <div class="row">
+        <button id="btnGenPromoCodes" class="btn btn-green">🎲 توليد الأكواد</button>
+      </div>
+      <textarea id="promoOutput" readonly style="direction:ltr;text-align:left;" placeholder="ستظهر الأكواد هنا..."></textarea>
 
       <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
       <h3>🔑 مفتاح التجربة المحلية (اختياري عند الفتح المباشر من الجهاز)</h3>
       <p style="color:var(--muted);font-size:0.9rem;">
-        عند النشر على Netlify، أضف <code>GEMINI_API_KEY</code> في إعدادات البيئة بالموقع لتعمل دالة الخادم بأمان دون كشف المفتاح في المتصفح. أما عند فتح الصفحة محلياً مباشرة، يمكنك وضع مفتاح مؤقت هنا:
+        عند النشر على Netlify، أضف <code>GEMINI_API_KEY</code> في إعدادات البيئة بالموقع لتعمل دالة الخادم بأمان دون كشف المفتاح في المتصفح. أما عند فتح الصفحة محلياً أو عبر GitHub Pages، يمكنك وضع مفتاح مؤقت هنا:
       </p>
       <div class="row">
         <input id="localGeminiKeyInput" type="password" placeholder="أدخل GEMINI_API_KEY للمعاينة المحلية فقط" style="max-width:420px;" />
