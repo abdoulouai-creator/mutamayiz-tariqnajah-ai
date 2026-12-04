@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تطبيق الامتحانات — طريق النجاح (Gemini AI)</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>📄 تطبيق الامتحانات — طريق النجاح (Gemini AI)</h1>
+      <p>توليد الفروض والاختبارات من ملفات Word أو النص مع التصحيح النموذجي</p>
+    </div>
+    <span id="apiStatusBadge" class="status-badge">⏳ جاري فحص الاتصال...</span>
+  </header>
+
+  <nav class="tabs" aria-label="التنقل بين التطبيقات">
+    <a class="tab-btn active" href="exams.html" style="text-decoration:none;">📄 الامتحانات</a>
+    <a class="tab-btn" href="summaries.html" style="text-decoration:none;">📝 المراجعة والتلخيص</a>
+    <a class="tab-btn" href="research.html" style="text-decoration:none;">📚 البحوث والعروض</a>
+    <a class="tab-btn" href="updater.html" style="text-decoration:none;">🚀 التحديث وتوليد الأكواد</a>
+    <a class="tab-btn" href="index.html" style="text-decoration:none;">🏠 المنصة الشاملة</a>
+  </nav>
+
+  <main class="container">
+    <section id="tab-exams" class="panel active">
+      <h2>📄 توليد الفروض والاختبارات من ملف Word أو النص</h2>
+      <div class="grid-2">
+        <div>
+          <label for="examSubject">المادة</label>
+          <input id="examSubject" type="text" value="علوم الطبيعة والحياة" />
+        </div>
+        <div>
+          <label for="examLevel">المستوى الدراسي</label>
+          <input id="examLevel" type="text" value="السنة الرابعة متوسط" />
+        </div>
+        <div>
+          <label for="examType">نوع التقييم</label>
+          <select id="examType">
+            <option value="فرض محروس">فرض محروس</option>
+            <option value="اختبار فصلي شامل">اختبار فصلي شامل</option>
+            <option value="تطبيق تقويمي">تطبيق تقويمي</option>
+          </select>
+        </div>
+        <div>
+          <label for="examLang">اللغة</label>
+          <select id="examLang">
+            <option value="ar">العربية</option>
+            <option value="fr">Français</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="examDocxFile" style="margin:0;">استيراد نص الدرس من ملف Word (.docx):</label>
+        <input id="examDocxFile" type="file" accept=".docx" />
+      </div>
+
+      <label for="examSourceText">نص الدرس أو المحاور المرجعية</label>
+      <textarea id="examSourceText" placeholder="ارفع ملف .docx أو الصق نص الدرس هنا ليقوم Gemini ببناء أسئلة وتصحيح نموذجي..."></textarea>
+
+      <div class="row">
+        <label style="display:flex;align-items:center;gap:6px;margin:0;">
+          <input id="examShowAnswers" type="checkbox" checked /> تضمين الإجابة النموذجية
+        </label>
+        <button id="btnGenerateExam" class="btn btn-blue">✨ توليد الامتحان بـ Gemini</button>
+        <button id="btnExportExamWord" class="btn btn-green">📥 تصدير Word (.doc)</button>
+      </div>
+
+      <div id="examPreview" class="preview-box">ستظهر معاينة موضوع الامتحان هنا بعد التوليد.</div>
+    </section>
+  </main>
+
+  <script src="js/visual-export.js"></script>
+  <script src="js/gemini-client.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

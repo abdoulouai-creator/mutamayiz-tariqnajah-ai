@@ -1,11 +1,18 @@
 {
   "app": "mutamayiz-tariqnajah-ai",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "releasedAt": "2026-12-04",
   "releaseTag": "v1.0.0",
   "siteUrl": "https://melodic-malabi-72a5d7.netlify.app",
+  "pagesUrl": "https://abdoulouai-creator.github.io/mutamayiz-tariqnajah-ai/",
+  "apps": {
+    "exams": "exams.html",
+    "summaries": "summaries.html",
+    "research": "research.html",
+    "updater": "updater.html"
+  },
   "repoUrl": "https://github.com/abdoulouai-creator/mutamayiz-tariqnajah-ai",
   "latestReleaseUrl": "https://github.com/abdoulouai-creator/mutamayiz-tariqnajah-ai/releases/latest",
   "downloadUrl": "https://github.com/abdoulouai-creator/mutamayiz-tariqnajah-ai/releases/latest/download/mutamayiz-tariqnajah-ai-v1.0.0.zip",
-  "notes": "إطلاق منصة المتميّز وطريق النجاح المدعومة بـ Gemini API (الامتحانات، الملخصات، البحوث، والتحديث)."
+  "notes": "إضافة روابط مستقلة لكل تطبيق (الامتحانات، المراجعة والتلخيص، البحوث والعروض، التحديث وتوليد الأكواد)."
 }

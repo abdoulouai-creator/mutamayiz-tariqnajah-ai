@@ -119,6 +119,18 @@ const RESEARCH_SCHEMA = {
   ],
 };
 
+const CODEGEN_SCHEMA = {
+  type: "object",
+  properties: {
+    title: { type: "string" },
+    language: { type: "string" },
+    explanation: { type: "string" },
+    code: { type: "string" },
+    usageNotes: { type: "string" },
+  },
+  required: ["title", "language", "explanation", "code", "usageNotes"],
+};
+
 async function generateStructuredText(ai, systemInstruction, userPrompt, schema) {
   const interaction = await ai.interactions.create({
     model: TEXT_MODEL,
@@ -251,6 +263,20 @@ export default async function handler(request) {
       }
       const imageResult = await generateIllustration(ai, prompt);
       return jsonResponse({ ok: true, result: imageResult });
+    }
+
+    if (action === "codegen") {
+      const { task = "", targetStack = "HTML / JavaScript" } = payload;
+      if (!task) {
+        return jsonResponse({ error: "يرجى كتابة وصف الكود المطلوب." }, 400);
+      }
+      const result = await generateStructuredText(
+        ai,
+        "أنت مهندس برمجيات خبير في تطبيقات الويب التعليمية (HTML/CSS/JS وNetlify Functions وGemini API). اكتب كوداً نظيفاً وآمناً وجاهزاً للاستخدام.",
+        `أنشئ كوداً برمجياً نظيفاً وموثقاً:\n- التقنية المطلوبة: ${targetStack}\n- الوصف المطلوب:\n${task}`,
+        CODEGEN_SCHEMA
+      );
+      return jsonResponse({ ok: true, result });
     }
 
     return jsonResponse({ error: `إجراء غير معروف: ${action}` }, 400);
