@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B1F3A" />
+  <link rel="manifest" href="manifest.json" />
+  <title>منصة طريق النجاح والمتميز الأكاديمية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      min-height: 100vh;
+      background: #F8FAFC radial-gradient(circle at 20% 15%, rgba(200,155,60,.12), transparent 45%);
+      display: flex; align-items: center; justify-content: center; padding: 24px;
+      color: #0B1F3A;
+    }
+    .portal {
+      max-width: 960px; width: 100%;
+      background: #fff; border: 1px solid rgba(11,31,58,.1);
+      border-top: 4px solid #C89B3C;
+      border-radius: 24px; padding: 36px 28px;
+      box-shadow: 0 16px 45px rgba(11,31,58,.09); text-align: center;
+    }
+    h1 { font-family: 'Amiri', serif; font-size: 2.3rem; margin-bottom: 8px; }
+    p { color: #475569; margin-bottom: 26px; font-size: .96rem; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 780px) { .cards { grid-template-columns: 1fr; } }
+    .app-card {
+      text-decoration: none; color: #0B1F3A;
+      border: 1.5px solid rgba(11,31,58,.12); border-radius: 18px;
+      padding: 24px 18px; background: #FAFBFD; transition: all .2s;
+      display: flex; flex-direction: column; gap: 8px; align-items: center;
+    }
+    .app-card:hover { transform: translateY(-3px); border-color: #C89B3C; box-shadow: 0 10px 24px rgba(11,31,58,.1); }
+    .ico { font-size: 2.4rem; }
+    .ttl { font-weight: 800; font-size: 1.15rem; }
+    .sub { font-size: .82rem; color: #64748B; }
+    .btn {
+      margin-top: 8px; padding: 8px 18px; border-radius: 10px;
+      background: #0B1F3A; color: #E2B857; font-weight: 700; font-size: .84rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="portal">
+    <h1>🎓 منصة طريق النجاح والمتميز</h1>
+    <p>اختر التطبيق المطلوب (يتطلب كود فتح صالح)</p>
+    <div class="cards">
+      <a class="app-card" href="exams.html">
+        <div class="ico">📋</div>
+        <div class="ttl">طريق النجاح — الاختبارات والمراجعات</div>
+        <div class="sub">فروض، اختبارات، بكالوريا وBEM (2000–2026)، مراجع وقنوات (بدون ذكاء اصطناعي — إثراء من الويب)</div>
+        <div class="btn">🔐 فتح التطبيق (بكود التفعيل)</div>
+      </a>
+      <a class="app-card" href="research.html">
+        <div class="ico">✨</div>
+        <div class="ttl">المتميز — البحوث والملخصات</div>
+        <div class="sub">إعداد البحوث والملخصات بالذكاء الاصطناعي (Gemini) والإثراء من الويب لجميع الأطوار</div>
+        <div class="btn">🔐 فتح التطبيق (Wahab7777 / كود)</div>
+      </a>
+      <a class="app-card" href="update.html">
+        <div class="ico">🔑</div>
+        <div class="ttl">قسم التحديثات وإنشاء المفاتيح</div>
+        <div class="sub">توليد مفاتيح فتح الامتحانات والبحوث، وربط Gemini وتحديث المنصة (مشفر بـ Wahab7777)</div>
+        <div class="btn">🔐 فتح لوحة المفاتيح والتحديثات</div>
+      </a>
+    </div>
+  </div>
+</body>
+</html>
