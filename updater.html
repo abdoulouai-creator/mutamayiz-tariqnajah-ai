@@ -3,93 +3,868 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>التحديث وتوليد الأكواد — المتميّز وطريق النجاح</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <title>مركز التحديثات المحلي — طريق النجاح والمتميز</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="auth-shared.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      min-height: 100vh;
+      background: #F8FAFC radial-gradient(circle at 20% 15%, rgba(200,155,60,.12), transparent 45%);
+      display: flex; align-items: center; justify-content: center; padding: 24px;
+      color: #0B1F3A;
+    }
+    .panel {
+      max-width: 760px; width: 100%;
+      background: #fff; border: 1px solid rgba(11,31,58,.1);
+      border-top: 4px solid #C89B3C;
+      border-radius: 22px; padding: 30px 26px;
+      box-shadow: 0 16px 45px rgba(11,31,58,.09);
+    }
+    h1 { font-family: 'Amiri', serif; font-size: 2rem; margin-bottom: 6px; text-align: center; }
+    .sub { color: #475569; text-align: center; font-size: .92rem; margin-bottom: 22px; }
+    .box { background: #FAFBFD; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+    .box h2 { font-size: 1rem; color: #0B1F3A; margin-bottom: 10px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px;
+      border-radius: 10px; border: none; font-family: inherit; font-weight: 700;
+      font-size: .86rem; cursor: pointer; text-decoration: none;
+    }
+    .btn-primary { background: #0B1F3A; color: #E2B857; }
+    .btn-green { background: #2e7d32; color: #fff; }
+    .btn-blue { background: #1565c0; color: #fff; }
+    .btn-sec { background: #e2e8f0; color: #1e293b; }
+    input {
+      flex: 1; min-width: 220px; padding: 9px 12px; border: 1.5px solid #cbd5e1;
+      border-radius: 10px; font-family: inherit; font-size: .88rem;
+    }
+    .status { font-size: .82rem; margin-top: 8px; font-weight: 700; }
+    .path { font-family: monospace; font-size: .8rem; background: #f1f5f9; padding: 6px 10px; border-radius: 8px; direction: ltr; text-align: left; color: #334155; margin-top: 6px; }
+    .lock-card { max-width: 420px; width: 100%; background: #fff; border: 1px solid rgba(11,31,58,.12); border-top: 4px solid #C89B3C; border-radius: 22px; padding: 30px 24px; box-shadow: 0 16px 45px rgba(11,31,58,.1); text-align: center; }
+    .lock-err { color: #c62828; font-size: .84rem; font-weight: 700; margin-top: 8px; min-height: 20px; }
+    .mgr-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; }
+    .mgr-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 10px; font-size: .82rem; }
+    .mgr-info { flex: 1; min-width: 0; }
+    .mgr-title { font-weight: 700; color: #0B1F3A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mgr-meta { font-size: .74rem; color: #64748b; }
+    .mgr-actions { display: flex; gap: 4px; flex-shrink: 0; }
+    .btn-xs { padding: 4px 8px; font-size: .74rem; border-radius: 7px; border: none; cursor: pointer; font-family: inherit; font-weight: 700; }
+    .btn-edit { background: #e0f2fe; color: #0369a1; }
+    .btn-del { background: #fee2e2; color: #b91c1c; }
+  </style>
 </head>
 <body>
-  <header class="topbar">
-    <div>
-      <h1>🚀 تطبيق التحديث وتوليد الأكواد (Netlify + Gemini AI)</h1>
-      <p>إدارة التحديثات، توليد الأكواد البرمجية، وتوليد رموز التفعيل</p>
+  <div class="lock-card" id="lockScreen">
+    <div style="font-size:2.4rem;margin-bottom:8px">🔐</div>
+    <h1 style="font-size:1.65rem;margin-bottom:6px">قسم التحديثات المحلي</h1>
+    <p class="sub" style="margin-bottom:16px">أدخل الرقم السري لفتح لوحة التحديثات</p>
+    <input type="password" id="lockPass" placeholder="أدخل الرقم السري..." style="width:100%;margin-bottom:10px;text-align:center" onkeydown="if(event.key==='Enter') unlockPage()" />
+    <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="unlockPage()">🔓 فتح قسم التحديثات</button>
+    <div class="lock-err" id="lockErr"></div>
+  </div>
+
+  <div class="panel" id="mainPanel" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <span id="uNetPill" style="padding:4px 10px;border-radius:999px;font-size:.78rem;font-weight:700;background:#e8f5e9;color:#2e7d32">🌐 متصل بالإنترنت</span>
+      <button class="btn btn-sec" style="padding:5px 11px;font-size:.78rem" onclick="lockPage()">🔒 قفل</button>
     </div>
-    <span id="apiStatusBadge" class="status-badge">⏳ جاري فحص الاتصال...</span>
-  </header>
+    <h1>🔄 قسم التحديثات المحلي (خاص بجهازك فقط)</h1>
+    <p class="sub">إدارة التحديثات المحلية، ربط حساب Gemini، ورفع النسخة الجديدة إلى Netlify</p>
 
-  <nav class="tabs" aria-label="التنقل بين التطبيقات">
-    <a class="tab-btn" href="exams.html" style="text-decoration:none;">📄 الامتحانات</a>
-    <a class="tab-btn" href="summaries.html" style="text-decoration:none;">📝 المراجعة والتلخيص</a>
-    <a class="tab-btn" href="research.html" style="text-decoration:none;">📚 البحوث والعروض</a>
-    <a class="tab-btn active" href="updater.html" style="text-decoration:none;">🚀 التحديث وتوليد الأكواد</a>
-    <a class="tab-btn" href="index.html" style="text-decoration:none;">🏠 المنصة الشاملة</a>
-  </nav>
+    <div class="box">
+      <h2>1️⃣ فتح التطبيقات محلياً (127.0.0.1)</h2>
+      <div class="row">
+        <a class="btn btn-primary" href="index.html">🏠 البوابة الرئيسية</a>
+        <a class="btn btn-blue" href="research.html">✨ البحوث والملخصات</a>
+        <a class="btn btn-green" href="exams.html">📋 الاختبارات والمراجع</a>
+      </div>
+      <div class="path">C:\Users\noont\.gemini\antigravity\scratch\tariq-elnajah-web</div>
+    </div>
 
-  <main class="container">
-    <section id="tab-updater" class="panel active">
-      <h2>🚀 التحديث وتوليد الأكواد وإعدادات Gemini API</h2>
-      <p id="updaterStatusText">جاري التحقق من حالة الخادم...</p>
+    <div class="box">
+      <h2>2️⃣ ربط مفتاح Gemini API</h2>
+      <div class="row">
+        <input type="password" id="uGeminiKey" placeholder="أدخل Gemini API Key (AIza...)..." />
+        <button class="btn btn-primary" onclick="saveKey()">💾 حفظ وربط</button>
+        <button class="btn btn-green" onclick="testKey()">🧪 اختبار الاتصال</button>
+        <a class="btn btn-sec" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">🔑 جلب مفتاح</a>
+      </div>
+      <div class="status" id="uStatus"></div>
+    </div>
 
+    <div class="box">
+      <h2>3️⃣ رفع التحديث الموحّد إلى موقعك على Netlify</h2>
+      <p style="font-size:.84rem;color:#475569;margin-bottom:10px">صدّر ملف <strong>custom-data.json</strong> الموحّد وضعه داخل مجلد المشروع قبل السحب والإفلات إلى Netlify ليظهر محتواك لكل الزوار:</p>
+      <div class="row" style="margin-bottom:8px">
+        <button class="btn btn-primary" onclick="exportUnifiedCustomDataJson()">📦 تصدير ملف التحديث الموحّد (custom-data.json)</button>
+        <label class="btn btn-sec" style="cursor:pointer">📂 استيراد (custom-data.json)<input type="file" accept=".json" onchange="importUnifiedCustomDataJson(event)" style="display:none" /></label>
+        <span id="unifiedSyncStatus" style="font-size:.8rem;font-weight:700;color:#2e7d32"></span>
+      </div>
       <div class="row">
         <a class="btn btn-blue" href="https://app.netlify.com/projects/melodic-malabi-72a5d7/deploys" target="_blank" rel="noopener">🚀 فتح صفحة التحديث في Netlify (Deploys)</a>
         <a class="btn btn-sec" href="https://melodic-malabi-72a5d7.netlify.app" target="_blank" rel="noopener">🌐 معاينة الموقع المنشور</a>
-        <a class="btn btn-sec" href="https://github.com/abdoulouai-creator/mutamayiz-tariqnajah-ai/releases/latest" target="_blank" rel="noopener">📦 آخر إصدار على GitHub</a>
       </div>
+    </div>
 
-      <p style="color:var(--muted);font-size:0.9rem;">
-        رابط ملف الإصدار الدائم لتطبيق التحديث:
-        <a href="https://raw.githubusercontent.com/abdoulouai-creator/mutamayiz-tariqnajah-ai/main/public/version.json" target="_blank" rel="noopener"><code>public/version.json (Raw)</code></a>
-      </p>
-
-      <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
-      <h3>💻 توليد الأكواد البرمجية بـ Gemini API</h3>
-      <div class="grid-2">
-        <div>
-          <label for="codegenStack">التقنية / اللغة</label>
-          <select id="codegenStack">
-            <option value="HTML / CSS / JavaScript">HTML / CSS / JavaScript</option>
-            <option value="Netlify Function (Node.js)">Netlify Function (Node.js)</option>
-            <option value="JSON / version.json">JSON / version.json</option>
-          </select>
-        </div>
+    <div class="box">
+      <h2>4️⃣ إنشاء وتوليد مفاتيح وروابط الفتح (الامتحانات والبحوث)</h2>
+      <div class="row" style="margin-bottom:8px">
+        <select id="kApp" style="padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:10px;font-family:inherit;font-size:.85rem">
+          <option value="E">📋 طريق النجاح — الاختبارات والمراجعات (E)</option>
+          <option value="R">✨ المتميز — البحوث والملخصات (R)</option>
+        </select>
+        <select id="kDur" style="padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:10px;font-family:inherit;font-size:.85rem">
+          <option value="P">♾️ دائم (بدون انتهاء)</option>
+          <option value="1Y">📅 سنة واحدة (1Y)</option>
+          <option value="6M">📅 6 أشهر (6M)</option>
+          <option value="3M">📅 3 أشهر (3M)</option>
+          <option value="1M">📅 شهر واحد (1M)</option>
+          <option value="O">1️⃣ لمرة واحدة (O)</option>
+        </select>
+        <input type="text" id="kNote" placeholder="اسم المستفيد أو ملاحظة (اختياري)..." style="min-width:160px" />
+        <button class="btn btn-primary" onclick="genAccessCode()">🔑 توليد المفتاح والرابط</button>
       </div>
-      <label for="codegenTask">صف الميزة أو الكود المطلوب</label>
-      <textarea id="codegenTask" placeholder="مثال: أنشئ دالة JavaScript تتحقق من ملف version.json وتعرض إشعار تحديث للمستخدم..."></textarea>
-      <div class="row">
-        <button id="btnGenerateCode" class="btn btn-blue">✨ توليد الكود بـ Gemini</button>
-        <button id="btnCopyCode" class="btn btn-sec">📋 نسخ الكود</button>
+      <div class="row" style="margin-bottom:8px">
+        <input type="url" id="kExamsBase" placeholder="رابط موقع الاختبارات على Netlify..." style="direction:ltr;text-align:left;font-size:.8rem" onchange="localStorage.setItem('tn-exams-base-url', this.value.trim())" />
+        <input type="url" id="kResearchBase" placeholder="رابط موقع البحوث والملخصات على Netlify..." style="direction:ltr;text-align:left;font-size:.8rem" onchange="localStorage.setItem('tn-research-base-url', this.value.trim())" />
       </div>
-      <div id="codegenPreview" class="preview-box">سيظهر الكود المولّد هنا.</div>
-
-      <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
-      <h3>🔐 توليد أكواد تفعيل / مراجع عشوائية آمنة</h3>
-      <div class="grid-2">
-        <div>
-          <label for="promoPrefix">البادئة</label>
-          <input id="promoPrefix" type="text" value="MTZ" />
-        </div>
-        <div>
-          <label for="promoCount">عدد الأكواد</label>
-          <input id="promoCount" type="number" min="1" max="50" value="5" />
-        </div>
+      <div class="row" style="margin-bottom:8px">
+        <input type="text" id="kOut" readonly placeholder="كود التفعيل (TN-...)..." style="font-family:monospace;font-weight:800;text-align:center;direction:ltr;background:#f8fafc" />
+        <button class="btn btn-green" onclick="copyAccessCode()">📋 نسخ الكود</button>
       </div>
       <div class="row">
-        <button id="btnGenPromoCodes" class="btn btn-green">🎲 توليد الأكواد</button>
+        <input type="text" id="kLinkOut" readonly placeholder="رابط الفتح المباشر على Netlify..." style="font-family:monospace;font-size:.8rem;direction:ltr;text-align:left;background:#f0fdf4;border-color:#86efac" />
+        <button class="btn btn-blue" onclick="copyAccessLink()">🔗 نسخ رابط الفتح</button>
+        <a class="btn btn-sec" id="kOpenLink" href="#" target="_blank" rel="noopener" style="display:none">↗️ فتح</a>
       </div>
-      <textarea id="promoOutput" readonly style="direction:ltr;text-align:left;" placeholder="ستظهر الأكواد هنا..."></textarea>
+      <div class="mgr-list" id="codesLogList"></div>
+    </div>
 
-      <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
-      <h3>🔑 مفتاح التجربة المحلية (اختياري عند الفتح المباشر من الجهاز أو GitHub Pages)</h3>
-      <p style="color:var(--muted);font-size:0.9rem;">
-        عند النشر على Netlify، أضف <code>GEMINI_API_KEY</code> في إعدادات البيئة بالموقع لتعمل دالة الخادم بأمان دون كشف المفتاح في المتصفح. أما عند فتح الصفحة محلياً أو عبر GitHub Pages، يمكنك وضع مفتاح مؤقت هنا:
-      </p>
+    <div class="box">
+      <h2>5️⃣ زيادة مواضيع الامتحانات والمراجعات</h2>
+      <div class="row" style="margin-bottom:8px">
+        <select id="exNewLevel" style="padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:10px;font-family:inherit;font-size:.84rem">
+          <option value="الابتدائي">الابتدائي</option>
+          <option value="المتوسط" selected>المتوسط</option>
+          <option value="الثانوي">الثانوي</option>
+          <option value="الجامعي">الجامعي</option>
+        </select>
+        <input type="text" id="exNewSubj" placeholder="المادة (مثلاً: الرياضيات، الفيزياء...)" style="min-width:150px" />
+        <select id="exNewType" style="padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:10px;font-family:inherit;font-size:.84rem">
+          <option value="اختبار">اختبار</option>
+          <option value="فرض">فرض</option>
+          <option value="مراجعة">مراجعة</option>
+        </select>
+        <select id="exNewTrim" style="padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:10px;font-family:inherit;font-size:.84rem">
+          <option value="الفصل الأول">الفصل الأول</option>
+          <option value="الفصل الثاني">الفصل الثاني</option>
+          <option value="الفصل الثالث">الفصل الثالث</option>
+        </select>
+      </div>
+      <div class="row" style="margin-bottom:8px">
+        <input type="text" id="exNewNotes" placeholder="عنوان الموضوع أو الوصف..." />
+      </div>
+      <textarea id="exNewContent" rows="3" placeholder="نص موضوع الامتحان أو المراجعة أو التمارين..." style="width:100%;padding:9px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-family:inherit;font-size:.85rem;margin-bottom:8px"></textarea>
+      <div class="row" style="margin-bottom:8px;background:#f8fafc;padding:8px 10px;border-radius:10px;border:1px dashed #cbd5e1">
+        <label style="font-size:.82rem;font-weight:700;color:#334155">🖼️ إرفاق صورة للموضوع (اختياري):</label>
+        <input type="file" id="exNewFile" accept="image/*" onchange="previewExamNewImg(event)" style="min-width:180px;padding:5px" />
+        <input type="url" id="exNewImgUrl" placeholder="أو رابط صورة مباشر (https://...)" oninput="previewExamImgUrl()" style="min-width:200px" />
+        <button type="button" class="btn btn-sec" style="padding:6px 10px;font-size:.78rem" onclick="clearExamNewImg()">✕ مسح الصورة</button>
+      </div>
+      <div id="exNewImgPreview" style="display:none;margin-bottom:8px;text-align:center"></div>
       <div class="row">
-        <input id="localGeminiKeyInput" type="password" placeholder="أدخل GEMINI_API_KEY للمعاينة المحلية فقط" style="max-width:420px;" />
-        <button id="btnSaveLocalKey" class="btn btn-navy">💾 حفظ محلياً</button>
+        <button class="btn btn-primary" id="exSaveBtn" onclick="addCustomExamTopic()">➕ إضافة موضوع الامتحان / المراجعة</button>
+        <button class="btn btn-sec" id="exCancelEditBtn" onclick="cancelEditExam()" style="display:none">✕ إلغاء التعديل</button>
+        <button class="btn btn-green" onclick="exportCustomExamsJson()">📤 تصدير المواضيع (.json)</button>
+        <button class="btn btn-blue" onclick="syncExamsSectionNow()">🔄 تحديث قسم الاختبارات الآن</button>
+        <span id="exNewStatus" style="font-size:.8rem;font-weight:700;color:#2e7d32"></span>
       </div>
-    </section>
-  </main>
+      <div class="mgr-list" id="exMgrList"></div>
+    </div>
 
-  <script src="js/visual-export.js"></script>
-  <script src="js/gemini-client.js"></script>
-  <script src="js/app.js"></script>
+    <div class="box">
+      <h2>6️⃣ إدارة دروس ومناهج البحوث والتلخيصات (إضافة / تعديل / حذف)</h2>
+      <div class="row" style="margin-bottom:8px">
+        <select id="curNewLevel" style="padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:10px;font-family:inherit;font-size:.84rem">
+          <option value="الابتدائي">الابتدائي</option>
+          <option value="المتوسط" selected>المتوسط</option>
+          <option value="الثانوي">الثانوي</option>
+          <option value="الجامعي">الجامعي</option>
+        </select>
+        <input type="text" id="curNewSpec" placeholder="الشعبة / التخصص (مثلاً: التعليم المتوسط العام)" />
+        <input type="text" id="curNewMod" placeholder="المادة / المقياس (مثلاً: العلوم الطبيعية)" />
+      </div>
+      <div class="row">
+        <input type="text" id="curNewTopic" placeholder="عنوان الدرس أو الموضوع الجديد..." />
+        <button class="btn btn-blue" id="curSaveBtn" onclick="addCustomCurriculumLesson()">📚 إضافة الدرس والمنهاج</button>
+        <button class="btn btn-sec" id="curCancelEditBtn" onclick="cancelEditCur()" style="display:none">✕ إلغاء</button>
+        <span id="curNewStatus" style="font-size:.8rem;font-weight:700;color:#1565c0"></span>
+      </div>
+      <div class="mgr-list" id="curMgrList"></div>
+    </div>
+
+    <div class="box">
+      <h2>7️⃣ إدارة المراجع والكتب والقنوات التعليمية (إضافة / تعديل / حذف)</h2>
+      <div class="row" style="margin-bottom:8px">
+        <select id="refNewKind" style="padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:10px;font-family:inherit;font-size:.84rem">
+          <option value="book">📚 كتاب / مرجع PDF</option>
+          <option value="channel">🎬 قناة تعليمية / موقع</option>
+        </select>
+        <select id="refNewLevel" style="padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:10px;font-family:inherit;font-size:.84rem">
+          <option value="الابتدائي">الابتدائي</option>
+          <option value="المتوسط" selected>المتوسط</option>
+          <option value="الثانوي">الثانوي</option>
+          <option value="الجامعي">الجامعي</option>
+        </select>
+        <select id="refNewTrim" style="padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:10px;font-family:inherit;font-size:.84rem">
+          <option value="جميع الفصول">جميع الفصول</option>
+          <option value="الفصل الأول">الفصل الأول</option>
+          <option value="الفصل الثاني">الفصل الثاني</option>
+          <option value="الفصل الثالث">الفصل الثالث</option>
+        </select>
+        <input type="text" id="refNewSubj" placeholder="المادة (مثلاً: الرياضيات، جميع المواد...)" style="min-width:150px" />
+      </div>
+      <div class="row" style="margin-bottom:8px">
+        <input type="text" id="refNewTitle" placeholder="اسم المرجع / الكتاب / القناة..." />
+        <input type="url" id="refNewUrl" placeholder="الرابط المباشر (https://...)" style="direction:ltr;text-align:left" />
+      </div>
+      <div class="row" style="margin-bottom:8px">
+        <input type="text" id="refNewDesc" placeholder="وصف مختصر للمرجع أو المحتوى (اختياري)..." />
+        <input type="file" id="refNewImgFile" accept="image/*" onchange="previewRefNewImg(event)" style="min-width:170px;padding:5px" />
+      </div>
+      <div class="row">
+        <button class="btn btn-primary" id="refSaveBtn" onclick="addCustomReference()">📚 إضافة المرجع / القناة</button>
+        <button class="btn btn-sec" id="refCancelEditBtn" onclick="cancelEditRef()" style="display:none">✕ إلغاء التعديل</button>
+        <button class="btn btn-green" onclick="exportCustomRefsJson()">📤 تصدير المراجع (.json)</button>
+        <span id="refNewStatus" style="font-size:.8rem;font-weight:700;color:#2e7d32"></span>
+      </div>
+      <div class="mgr-list" id="refMgrList"></div>
+    </div>
+
+    <div class="box">
+      <h2>8️⃣ إضافة صور ومخططات علمية (لقسم البحوث والتلخيصات)</h2>
+      <div class="row" style="margin-bottom:8px">
+        <select id="imgNewCat" style="padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:10px;font-family:inherit;font-size:.84rem">
+          <option value="science">🔬 علوم وفيزياء وكيمياء</option>
+          <option value="bio">🧬 بيولوجيا وطب</option>
+          <option value="tech">💻 إعلام آلي وذكاء اصطناعي</option>
+          <option value="eng">⚙️ هندسة وطاقة</option>
+          <option value="humanities">📚 أدب وتاريخ وقانون</option>
+          <option value="econ">📊 اقتصاد ومالية</option>
+        </select>
+        <input type="text" id="imgNewCap" placeholder="عنوان / وصف الصورة (مثلاً: الخلية النباتية تحت المجهر)" />
+      </div>
+      <div class="row" style="margin-bottom:8px">
+        <input type="file" id="imgNewFiles" accept="image/*" multiple style="min-width:200px;padding:5px" />
+        <input type="url" id="imgNewUrl" placeholder="أو رابط صورة مباشر (https://...)" style="direction:ltr;text-align:left" />
+      </div>
+      <div class="row">
+        <button class="btn btn-blue" onclick="addCustomResearchImages()">🖼️ حفظ الصور في مكتبة البحوث</button>
+        <button class="btn btn-sec" onclick="clearCustomResearchImages()">🗑️ مسح الصور المضافة</button>
+        <span id="imgNewStatus" style="font-size:.8rem;font-weight:700;color:#1565c0"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const UPDATE_PIN = 'Wahab7777';
+    function showUnlocked() {
+      document.getElementById('lockScreen').style.display = 'none';
+      document.getElementById('mainPanel').style.display = 'block';
+    }
+    async function unlockPage() {
+      const val = (document.getElementById('lockPass').value || '').trim();
+      const remote = await (window.TNAuthShared?.verifyRemote(val, 'U') || Promise.resolve(null));
+      if ((remote && remote.ok) || (!remote && val === UPDATE_PIN)) {
+        sessionStorage.setItem('tn-update-auth', '1');
+        document.getElementById('lockErr').textContent = '';
+        showUnlocked();
+      } else {
+        document.getElementById('lockErr').textContent = remote?.reason ? ('❌ ' + remote.reason) : '❌ الرقم السري غير صحيح!';
+      }
+    }
+    function lockPage() {
+      sessionStorage.removeItem('tn-update-auth');
+      document.getElementById('lockPass').value = '';
+      document.getElementById('mainPanel').style.display = 'none';
+      document.getElementById('lockScreen').style.display = 'block';
+    }
+    if (sessionStorage.getItem('tn-update-auth') === '1') showUnlocked();
+
+    const inp = document.getElementById('uGeminiKey');
+    const st = document.getElementById('uStatus');
+    let saved = localStorage.getItem('tn-gemini-key') || localStorage.getItem('gemini-api-key') || '';
+    if (saved.startsWith('AQ.')) {
+      saved = '';
+      try { localStorage.removeItem('tn-gemini-key'); localStorage.removeItem('gemini-api-key'); } catch (_) {}
+    }
+    inp.value = saved;
+    st.style.color = saved ? '#1565c0' : '#64748b';
+    st.textContent = saved ? '🔑 مفتاح Gemini محفوظ وجاهز لقسم البحوث وقسم التحديثات.' : '🟡 أدخل مفتاح Gemini API (AIza...) واضغط حفظ وربط.';
+    function saveKey() {
+      const k = (inp.value || '').trim();
+      if (!k) { alert('أدخل المفتاح أولاً'); return; }
+      localStorage.setItem('tn-gemini-key', k);
+      localStorage.setItem('gemini-api-key', k);
+      st.style.color = '#2e7d32';
+      st.textContent = '✅ تم حفظ المفتاح لجميع التطبيقات!';
+    }
+    async function testKey() {
+      const k = (inp.value || localStorage.getItem('tn-gemini-key') || '').trim();
+      if (!k) { alert('أدخل المفتاح أولاً'); return; }
+      st.style.color = '#475569';
+      st.textContent = '⏳ جاري اختبار الاتصال بـ Gemini...';
+      const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+      const payload = JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'OK' }] }] });
+      let lastErr = '';
+      for (const m of models) {
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(k)}`;
+          const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload });
+          const d = await r.json().catch(() => ({}));
+          if (r.ok && d?.candidates?.[0]) {
+            st.style.color = '#2e7d32';
+            st.textContent = `🟢 الاتصال ناجح (${m})! حساب Gemini يعمل وجاهز.`;
+            return;
+          }
+          lastErr = d?.error?.message || `HTTP ${r.status}`;
+        } catch (e) {
+          lastErr = e.message;
+        }
+      }
+      st.style.color = '#c62828';
+      st.textContent = '🔴 فشل الاتصال: ' + lastErr;
+    }
+
+    const MASTER_CODE_SALT = 'TN-MASTER-WAHAB-2026';
+    function adminHash(str) {
+      let h1 = 0x811c9dc5, h2 = 0x9e3779b9;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 ^= ch; h1 = Math.imul(h1, 0x01000193);
+        h2 ^= ch + i; h2 = Math.imul(h2, 0x85ebca6b);
+      }
+      return (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
+    }
+    (function initBaseUrls() {
+      const exInp = document.getElementById('kExamsBase');
+      const resInp = document.getElementById('kResearchBase');
+      if (exInp) exInp.value = localStorage.getItem('tn-exams-base-url') || 'https://melodic-malabi-72a5d7.netlify.app';
+      if (resInp) resInp.value = localStorage.getItem('tn-research-base-url') || 'https://lively-buttercream-b855c6.netlify.app';
+    })();
+
+    function genAccessCode() {
+      const scope = document.getElementById('kApp').value;
+      const dur = document.getElementById('kDur').value;
+      let expStr = '000000';
+      if (dur !== 'P' && dur !== 'O') {
+        const d = new Date();
+        if (dur === '1M') d.setMonth(d.getMonth() + 1);
+        else if (dur === '3M') d.setMonth(d.getMonth() + 3);
+        else if (dur === '6M') d.setMonth(d.getMonth() + 6);
+        else if (dur === '1Y') d.setFullYear(d.getFullYear() + 1);
+        expStr = String(d.getFullYear()).slice(-2) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+      }
+      const hdr = `${scope}${dur}1`;
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let rand = '';
+      for (let i = 0; i < 4; i++) rand += chars[Math.floor(Math.random() * chars.length)];
+      const core = `${hdr}-${expStr}-${rand}`;
+      const sig = adminHash(core + '|' + MASTER_CODE_SALT).slice(0, 4).toUpperCase();
+      const code = `TN-${core}-${sig}`;
+      document.getElementById('kOut').value = code;
+      const targetPage = scope === 'E' ? 'exams.html' : 'research.html';
+      const exBase = (document.getElementById('kExamsBase')?.value || '').trim().replace(/\/+$/, '');
+      const resBase = (document.getElementById('kResearchBase')?.value || '').trim().replace(/\/+$/, '');
+      const chosenBase = scope === 'E' ? exBase : resBase;
+      const baseOrigin = chosenBase || (/^https?:\/\/(?!127\.0\.0\.1|localhost)/i.test(window.location.origin)
+        ? window.location.origin
+        : 'https://melodic-malabi-72a5d7.netlify.app');
+      const netlifyLink = `${baseOrigin}/${targetPage}?code=${encodeURIComponent(code)}`;
+      document.getElementById('kLinkOut').value = netlifyLink;
+      const openA = document.getElementById('kOpenLink');
+      if (openA) { openA.href = netlifyLink; openA.style.display = 'inline-flex'; }
+      const note = (document.getElementById('kNote')?.value || '').trim();
+      saveCodeToLog({ code, scope, dur, note, link: netlifyLink, date: new Date().toLocaleString('ar-DZ') });
+      if (document.getElementById('kNote')) document.getElementById('kNote').value = '';
+    }
+    function saveCodeToLog(entry) {
+      const log = JSON.parse(localStorage.getItem('tn-generated-codes-log') || '[]');
+      log.unshift(entry);
+      if (log.length > 30) log.length = 30;
+      try { localStorage.setItem('tn-generated-codes-log', JSON.stringify(log)); } catch (_) {}
+      renderCodesLog();
+    }
+    function renderCodesLog() {
+      const box = document.getElementById('codesLogList');
+      if (!box) return;
+      const log = JSON.parse(localStorage.getItem('tn-generated-codes-log') || '[]');
+      if (!log.length) { box.innerHTML = ''; return; }
+      box.innerHTML = log.map((it, idx) => `
+        <div class="mgr-item">
+          <div class="mgr-info">
+            <div class="mgr-title" style="font-family:monospace;direction:ltr;text-align:right">${escU(it.code)}</div>
+            <div class="mgr-meta">${it.scope === 'E' ? '📋 الاختبارات' : '✨ البحوث'} | المدة: ${escU(it.dur)}${it.note ? ' | 👤 ' + escU(it.note) : ''} | ${escU(it.date)}</div>
+          </div>
+          <div class="mgr-actions">
+            <button type="button" class="btn-xs btn-edit" onclick="copyCodeFromLog(${idx})">📋 نسخ</button>
+            <button type="button" class="btn-xs btn-del" onclick="deleteCodeFromLog(${idx})">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    function copyCodeFromLog(idx) {
+      const log = JSON.parse(localStorage.getItem('tn-generated-codes-log') || '[]');
+      if (!log[idx]) return;
+      navigator.clipboard?.writeText(log[idx].link || log[idx].code).then(() => alert('✅ تم نسخ رابط الكود:\n' + (log[idx].link || log[idx].code)));
+    }
+    function deleteCodeFromLog(idx) {
+      const log = JSON.parse(localStorage.getItem('tn-generated-codes-log') || '[]');
+      log.splice(idx, 1);
+      localStorage.setItem('tn-generated-codes-log', JSON.stringify(log));
+      renderCodesLog();
+    }
+    renderCodesLog();
+    function copyAccessCode() {
+      const v = document.getElementById('kOut').value;
+      if (!v) return;
+      navigator.clipboard?.writeText(v).then(() => alert('✅ تم نسخ كود التفعيل: ' + v));
+    }
+    function copyAccessLink() {
+      const v = document.getElementById('kLinkOut').value;
+      if (!v) return;
+      navigator.clipboard?.writeText(v).then(() => alert('✅ تم نسخ رابط الفتح المباشر:\n' + v));
+    }
+
+    let pendingExImg = null;
+    function renderExamImgPreview(src, label) {
+      const box = document.getElementById('exNewImgPreview');
+      if (!box) return;
+      if (!src) { box.style.display = 'none'; box.innerHTML = ''; return; }
+      box.style.display = 'block';
+      box.innerHTML = `<img src="${src}" alt="preview" style="max-height:130px;max-width:100%;border-radius:10px;border:1px solid #cbd5e1" /><div style="font-size:.75rem;color:#475569;margin-top:3px">${label || ''}</div>`;
+    }
+    function compressImageDataUrl(dataUrl, maxWidth = 1000, quality = 0.75) {
+      return new Promise((resolve) => {
+        if (!dataUrl || !dataUrl.startsWith('data:image/')) { resolve(dataUrl); return; }
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width, h = img.height;
+          if (w > maxWidth) { h = Math.round(h * (maxWidth / w)); w = maxWidth; }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          try { resolve(canvas.toDataURL('image/jpeg', quality)); }
+          catch (_) { resolve(dataUrl); }
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+
+    function previewExamNewImg(ev) {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = async () => {
+        const compressed = await compressImageDataUrl(r.result, 1000, 0.75);
+        pendingExImg = { name: f.name, mime: 'image/jpeg', dataUrl: compressed };
+        renderExamImgPreview(compressed, f.name + ' (مضغوطة)');
+      };
+      r.readAsDataURL(f);
+    }
+    function previewExamImgUrl() {
+      const u = (document.getElementById('exNewImgUrl')?.value || '').trim();
+      if (/^https?:\/\/|^data:image\//i.test(u)) {
+        pendingExImg = { name: 'image-url.png', mime: 'image/png', dataUrl: u };
+        renderExamImgPreview(u, 'رابط صورة مباشر');
+      }
+    }
+    function clearExamNewImg() {
+      pendingExImg = null;
+      const f = document.getElementById('exNewFile'); if (f) f.value = '';
+      const u = document.getElementById('exNewImgUrl'); if (u) u.value = '';
+      renderExamImgPreview('');
+    }
+
+    const syncCh = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('tariq_najah_sync') : null;
+
+    let editingExamIdx = -1;
+    function escU(s) {
+      const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML;
+    }
+
+    function renderExamMgrList() {
+      const box = document.getElementById('exMgrList');
+      if (!box) return;
+      const list = JSON.parse(localStorage.getItem('tn-custom-exams') || '[]');
+      if (!list.length) { box.innerHTML = ''; return; }
+      box.innerHTML = list.map((it, idx) => `
+        <div class="mgr-item">
+          <div class="mgr-info">
+            <div class="mgr-title">${escU(it.notes || it.subject)}</div>
+            <div class="mgr-meta">${escU(it.level)} — ${escU(it.subject)} (${escU(it.type)} | ${escU(it.trim)})</div>
+          </div>
+          <div class="mgr-actions">
+            <button type="button" class="btn-xs btn-edit" onclick="editCustomExam(${idx})">✏️ تعديل</button>
+            <button type="button" class="btn-xs btn-del" onclick="deleteCustomExam(${idx})">🗑️ حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function editCustomExam(idx) {
+      const list = JSON.parse(localStorage.getItem('tn-custom-exams') || '[]');
+      const it = list[idx];
+      if (!it) return;
+      editingExamIdx = idx;
+      document.getElementById('exNewLevel').value = it.level || 'المتوسط';
+      document.getElementById('exNewSubj').value = it.subject || '';
+      document.getElementById('exNewType').value = it.type || 'اختبار';
+      document.getElementById('exNewTrim').value = it.trim || 'الفصل الأول';
+      document.getElementById('exNewNotes').value = it.notes || '';
+      document.getElementById('exNewContent').value = it.content || '';
+      document.getElementById('exSaveBtn').textContent = '💾 حفظ التعديل';
+      document.getElementById('exCancelEditBtn').style.display = 'inline-flex';
+    }
+
+    function cancelEditExam() {
+      editingExamIdx = -1;
+      document.getElementById('exSaveBtn').textContent = '➕ إضافة موضوع الامتحان / المراجعة';
+      document.getElementById('exCancelEditBtn').style.display = 'none';
+      document.getElementById('exNewNotes').value = '';
+      document.getElementById('exNewContent').value = '';
+      clearExamNewImg();
+    }
+
+    function deleteCustomExam(idx) {
+      if (!confirm('هل تريد حذف هذا الموضوع؟')) return;
+      const list = JSON.parse(localStorage.getItem('tn-custom-exams') || '[]');
+      list.splice(idx, 1);
+      localStorage.setItem('tn-custom-exams', JSON.stringify(list));
+      if (syncCh) syncCh.postMessage('updated');
+      if (editingExamIdx === idx) cancelEditExam();
+      renderExamMgrList();
+      document.getElementById('exNewStatus').textContent = `🗑️ تم الحذف (${list.length} متبقية)`;
+    }
+
+    function syncExamsSectionNow() {
+      if (syncCh) syncCh.postMessage('updated');
+      document.getElementById('exNewStatus').textContent = '🔄 تم إرسال تحديث فوري لقسم الاختبارات والمراجعة!';
+    }
+
+    function addCustomExamTopic() {
+      const level = document.getElementById('exNewLevel').value;
+      const subject = (document.getElementById('exNewSubj').value || '').trim();
+      const type = document.getElementById('exNewType').value;
+      const trim = document.getElementById('exNewTrim').value;
+      const notes = (document.getElementById('exNewNotes').value || '').trim();
+      const content = (document.getElementById('exNewContent').value || '').trim();
+      if (!subject || (!content && !pendingExImg)) { alert('يرجى إدخال المادة ونص الموضوع أو إرفاق صورة على الأقل.'); return; }
+      const list = JSON.parse(localStorage.getItem('tn-custom-exams') || '[]');
+      const item = {
+        id: (editingExamIdx >= 0 && list[editingExamIdx]?.id) ? list[editingExamIdx].id : ('cx_' + Date.now().toString(36)),
+        level, subject, type, trim,
+        date: new Date().toISOString().slice(0, 10),
+        grade: '', coeff: '2',
+        notes: notes || `${type} ${trim} — ${subject}`,
+        content: content || `${type} ${trim} في ${subject} (مرفق صورة)`
+      };
+      if (pendingExImg) item.attachment = pendingExImg;
+      else if (editingExamIdx >= 0 && list[editingExamIdx]?.attachment) item.attachment = list[editingExamIdx].attachment;
+
+      if (editingExamIdx >= 0 && list[editingExamIdx]) {
+        list[editingExamIdx] = item;
+        document.getElementById('exNewStatus').textContent = '✅ تم تعديل الموضوع وتحديث قسم الاختبارات!';
+      } else {
+        list.unshift(item);
+        document.getElementById('exNewStatus').textContent = `✅ تمت إضافة الموضوع (${list.length} مواضيع مخصصة)`;
+      }
+      localStorage.setItem('tn-custom-exams', JSON.stringify(list));
+      if (syncCh) syncCh.postMessage('updated');
+      cancelEditExam();
+      renderExamMgrList();
+    }
+
+    function exportCustomExamsJson() {
+      const list = JSON.parse(localStorage.getItem('tn-custom-exams') || '[]');
+      if (!list.length) { alert('لا توجد مواضيع مضافة بعد لتصديرها.'); return; }
+      const blob = new Blob([JSON.stringify(list, null, 2)], { type: 'application/json; charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `مواضيع_الامتحانات_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    let editingCurIdx = -1;
+    function renderCurMgrList() {
+      const box = document.getElementById('curMgrList');
+      if (!box) return;
+      const list = JSON.parse(localStorage.getItem('tn-custom-curriculum') || '[]');
+      if (!list.length) { box.innerHTML = ''; return; }
+      box.innerHTML = list.map((it, idx) => `
+        <div class="mgr-item">
+          <div class="mgr-info">
+            <div class="mgr-title">📌 ${escU(it.topic)}</div>
+            <div class="mgr-meta">${escU(it.level)} — ${escU(it.spec)} | ${escU(it.module)}</div>
+          </div>
+          <div class="mgr-actions">
+            <button type="button" class="btn-xs btn-edit" onclick="editCustomCur(${idx})">✏️ تعديل</button>
+            <button type="button" class="btn-xs btn-del" onclick="deleteCustomCur(${idx})">🗑️ حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    function editCustomCur(idx) {
+      const list = JSON.parse(localStorage.getItem('tn-custom-curriculum') || '[]');
+      const it = list[idx];
+      if (!it) return;
+      editingCurIdx = idx;
+      document.getElementById('curNewLevel').value = it.level || 'المتوسط';
+      document.getElementById('curNewSpec').value = it.spec || '';
+      document.getElementById('curNewMod').value = it.module || '';
+      document.getElementById('curNewTopic').value = it.topic || '';
+      document.getElementById('curSaveBtn').textContent = '💾 حفظ التعديل';
+      document.getElementById('curCancelEditBtn').style.display = 'inline-flex';
+    }
+    function cancelEditCur() {
+      editingCurIdx = -1;
+      document.getElementById('curSaveBtn').textContent = '📚 إضافة الدرس والمنهاج';
+      document.getElementById('curCancelEditBtn').style.display = 'none';
+      document.getElementById('curNewTopic').value = '';
+    }
+    function deleteCustomCur(idx) {
+      if (!confirm('هل تريد حذف هذا الدرس/الموضوع؟')) return;
+      const list = JSON.parse(localStorage.getItem('tn-custom-curriculum') || '[]');
+      list.splice(idx, 1);
+      localStorage.setItem('tn-custom-curriculum', JSON.stringify(list));
+      if (editingCurIdx === idx) cancelEditCur();
+      renderCurMgrList();
+      document.getElementById('curNewStatus').textContent = `🗑️ تم الحذف (${list.length} متبقية)`;
+    }
+
+    function addCustomCurriculumLesson() {
+      const level = document.getElementById('curNewLevel').value;
+      const spec = (document.getElementById('curNewSpec').value || '').trim() || 'التخصص العام';
+      const mod = (document.getElementById('curNewMod').value || '').trim();
+      const topic = (document.getElementById('curNewTopic').value || '').trim();
+      if (!mod || !topic) { alert('يرجى إدخال المادة/المقياس وعنوان الدرس.'); return; }
+      const list = JSON.parse(localStorage.getItem('tn-custom-curriculum') || '[]');
+      const obj = { level, spec, module: mod, topic, field: 'lit' };
+      if (editingCurIdx >= 0 && list[editingCurIdx]) {
+        list[editingCurIdx] = obj;
+        document.getElementById('curNewStatus').textContent = '✅ تم تعديل الدرس بنجاح!';
+      } else {
+        list.unshift(obj);
+        document.getElementById('curNewStatus').textContent = `✅ تمت إضافة الدرس إلى المنهاج (${list.length} دروس مضافة)`;
+      }
+      localStorage.setItem('tn-custom-curriculum', JSON.stringify(list));
+      cancelEditCur();
+      renderCurMgrList();
+    }
+
+    let pendingRefImg = '';
+    let editingRefIdx = -1;
+    function previewRefNewImg(ev) {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = async () => { pendingRefImg = await compressImageDataUrl(r.result, 800, 0.75); };
+      r.readAsDataURL(f);
+    }
+    function renderRefMgrList() {
+      const box = document.getElementById('refMgrList');
+      if (!box) return;
+      const list = JSON.parse(localStorage.getItem('tn-custom-refs') || '[]');
+      if (!list.length) { box.innerHTML = ''; return; }
+      box.innerHTML = list.map((it, idx) => `
+        <div class="mgr-item">
+          <div class="mgr-info">
+            <div class="mgr-title">${it.kind === 'channel' ? '🎬 قناة:' : '📚 مرجع:'} ${escU(it.title)}</div>
+            <div class="mgr-meta">${escU(it.level)} — ${escU(it.subject)} (${escU(it.trim)}) | ${escU(it.url)}</div>
+          </div>
+          <div class="mgr-actions">
+            <button type="button" class="btn-xs btn-edit" onclick="editCustomRef(${idx})">✏️ تعديل</button>
+            <button type="button" class="btn-xs btn-del" onclick="deleteCustomRef(${idx})">🗑️ حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    function editCustomRef(idx) {
+      const list = JSON.parse(localStorage.getItem('tn-custom-refs') || '[]');
+      const it = list[idx];
+      if (!it) return;
+      editingRefIdx = idx;
+      document.getElementById('refNewKind').value = it.kind || 'book';
+      document.getElementById('refNewLevel').value = it.level || 'المتوسط';
+      document.getElementById('refNewTrim').value = it.trim || 'جميع الفصول';
+      document.getElementById('refNewSubj').value = it.subject || '';
+      document.getElementById('refNewTitle').value = it.title || '';
+      document.getElementById('refNewUrl').value = it.url || '';
+      document.getElementById('refNewDesc').value = it.curriculum || '';
+      document.getElementById('refSaveBtn').textContent = '💾 حفظ التعديل';
+      document.getElementById('refCancelEditBtn').style.display = 'inline-flex';
+    }
+    function cancelEditRef() {
+      editingRefIdx = -1;
+      document.getElementById('refSaveBtn').textContent = '📚 إضافة المرجع / القناة';
+      document.getElementById('refCancelEditBtn').style.display = 'none';
+      document.getElementById('refNewTitle').value = '';
+      document.getElementById('refNewUrl').value = '';
+      document.getElementById('refNewDesc').value = '';
+      pendingRefImg = '';
+      const rf = document.getElementById('refNewImgFile'); if (rf) rf.value = '';
+    }
+    function deleteCustomRef(idx) {
+      if (!confirm('هل تريد حذف هذا المرجع / القناة؟')) return;
+      const list = JSON.parse(localStorage.getItem('tn-custom-refs') || '[]');
+      list.splice(idx, 1);
+      localStorage.setItem('tn-custom-refs', JSON.stringify(list));
+      if (syncCh) syncCh.postMessage('updated');
+      if (editingRefIdx === idx) cancelEditRef();
+      renderRefMgrList();
+      document.getElementById('refNewStatus').textContent = `🗑️ تم الحذف (${list.length} متبقية)`;
+    }
+    function addCustomReference() {
+      const kind = document.getElementById('refNewKind').value;
+      const level = document.getElementById('refNewLevel').value;
+      const trim = document.getElementById('refNewTrim').value;
+      const subject = (document.getElementById('refNewSubj').value || '').trim() || 'جميع المواد';
+      const title = (document.getElementById('refNewTitle').value || '').trim();
+      const url = (document.getElementById('refNewUrl').value || '').trim();
+      const curriculum = (document.getElementById('refNewDesc').value || '').trim() || `${kind === 'book' ? 'مرجع تعليمي' : 'قناة تعليمية'} — ${subject}`;
+      if (!title || !/^https?:\/\//i.test(url)) { alert('يرجى إدخال اسم المرجع والرابط المباشر (يبدأ بـ https://).'); return; }
+      const list = JSON.parse(localStorage.getItem('tn-custom-refs') || '[]');
+      const item = {
+        id: (editingRefIdx >= 0 && list[editingRefIdx]?.id) ? list[editingRefIdx].id : ((kind === 'book' ? 'cb_' : 'cc_') + Date.now().toString(36)),
+        kind, level, subject, trim, curriculum, title, url, directUrl: url,
+        format: kind === 'book' ? 'مرجع مضاف' : undefined,
+        image: pendingRefImg || (editingRefIdx >= 0 ? (list[editingRefIdx]?.image || '') : '')
+      };
+      if (editingRefIdx >= 0 && list[editingRefIdx]) {
+        list[editingRefIdx] = item;
+        document.getElementById('refNewStatus').textContent = '✅ تم تعديل المرجع / القناة بنجاح!';
+      } else {
+        list.unshift(item);
+        document.getElementById('refNewStatus').textContent = `✅ تمت إضافة المرجع (${list.length} مراجع مضافة)`;
+      }
+      localStorage.setItem('tn-custom-refs', JSON.stringify(list));
+      if (syncCh) syncCh.postMessage('updated');
+      cancelEditRef();
+      renderRefMgrList();
+    }
+    renderExamMgrList();
+    renderCurMgrList();
+    renderRefMgrList();
+    function exportCustomRefsJson() {
+      const list = JSON.parse(localStorage.getItem('tn-custom-refs') || '[]');
+      if (!list.length) { alert('لا توجد مراجع مضافة بعد لتصديرها.'); return; }
+      const blob = new Blob([JSON.stringify(list, null, 2)], { type: 'application/json; charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `المراجع_والقنوات_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    async function addCustomResearchImages() {
+      const cat = document.getElementById('imgNewCat').value || 'science';
+      const cap = (document.getElementById('imgNewCap').value || '').trim();
+      const url = (document.getElementById('imgNewUrl').value || '').trim();
+      const files = Array.from(document.getElementById('imgNewFiles')?.files || []);
+      if (!files.length && !/^https?:\/\//i.test(url)) {
+        alert('يرجى اختيار صورة من جهازك أو إدخال رابط صورة مباشر (https://).');
+        return;
+      }
+      const list = JSON.parse(localStorage.getItem('tn-custom-images') || '[]');
+      for (const f of files) {
+        const rawUrl = await new Promise((res) => {
+          const r = new FileReader();
+          r.onload = () => res(r.result);
+          r.readAsDataURL(f);
+        });
+        const dataUrl = await compressImageDataUrl(rawUrl, 1000, 0.75);
+        const label = cap || f.name.replace(/\.[^.]+$/, '');
+        list.unshift({ id: 'cimg_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,5), cat, src: dataUrl, capAr: label, capFr: label, capEn: label });
+      }
+      if (/^https?:\/\//i.test(url)) {
+        const label = cap || 'صورة علمية مضافة';
+        list.unshift({ id: 'cimg_' + Date.now().toString(36), cat, src: url, capAr: label, capFr: label, capEn: label });
+      }
+      localStorage.setItem('tn-custom-images', JSON.stringify(list));
+      document.getElementById('imgNewCap').value = '';
+      document.getElementById('imgNewUrl').value = '';
+      const fi = document.getElementById('imgNewFiles'); if (fi) fi.value = '';
+      document.getElementById('imgNewStatus').textContent = `✅ تم حفظ الصور في مكتبة البحوث (${list.length} صور مضافة)`;
+    }
+    function clearCustomResearchImages() {
+      if (!confirm('هل تريد مسح جميع الصور المخصصة المضافة؟')) return;
+      localStorage.removeItem('tn-custom-images');
+      document.getElementById('imgNewStatus').textContent = '🗑️ تم مسح الصور المضافة';
+    }
+
+    function exportUnifiedCustomDataJson() {
+      const payload = {
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        exams: JSON.parse(localStorage.getItem('tn-custom-exams') || '[]'),
+        curriculum: JSON.parse(localStorage.getItem('tn-custom-curriculum') || '[]'),
+        refs: JSON.parse(localStorage.getItem('tn-custom-refs') || '[]'),
+        images: JSON.parse(localStorage.getItem('tn-custom-images') || '[]')
+      };
+      const total = payload.exams.length + payload.curriculum.length + payload.refs.length + payload.images.length;
+      if (!total) { alert('لا توجد إضافات مخصصة بعد لتصديرها في custom-data.json.'); return; }
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json; charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'custom-data.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      const stEl = document.getElementById('unifiedSyncStatus');
+      if (stEl) stEl.textContent = `✅ تم تصدير custom-data.json (${total} عنصر) — ضعه في مجلد المشروع قبل الرفع لـ Netlify`;
+    }
+
+    function importUnifiedCustomDataJson(ev) {
+      const file = ev?.target?.files?.[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const d = JSON.parse(r.result);
+          if (Array.isArray(d.exams)) localStorage.setItem('tn-custom-exams', JSON.stringify(d.exams));
+          if (Array.isArray(d.curriculum)) localStorage.setItem('tn-custom-curriculum', JSON.stringify(d.curriculum));
+          if (Array.isArray(d.refs)) localStorage.setItem('tn-custom-refs', JSON.stringify(d.refs));
+          if (Array.isArray(d.images)) localStorage.setItem('tn-custom-images', JSON.stringify(d.images));
+          if (syncCh) syncCh.postMessage('updated');
+          renderExamMgrList(); renderCurMgrList(); renderRefMgrList();
+          const stEl = document.getElementById('unifiedSyncStatus');
+          if (stEl) stEl.textContent = '✅ تم استيراد custom-data.json بنجاح!';
+        } catch (e) {
+          alert('❌ ملف JSON غير صالح: ' + e.message);
+        }
+      };
+      r.readAsText(file, 'utf-8');
+    }
+
+    (function syncUNet() {
+      const p = document.getElementById('uNetPill');
+      const upd = () => {
+        if (!p) return;
+        p.style.background = navigator.onLine ? '#e8f5e9' : '#ffebee';
+        p.style.color = navigator.onLine ? '#2e7d32' : '#c62828';
+        p.textContent = navigator.onLine ? '🌐 متصل بالإنترنت' : '🔴 غير متصل بالإنترنت';
+      };
+      window.addEventListener('online', upd);
+      window.addEventListener('offline', upd);
+      upd();
+    })();
+  </script>
 </body>
 </html>
